@@ -1,3 +1,5 @@
+import { cld } from "@/lib/cloudinary"
+
 const images = [
   {
     src: "https://res.cloudinary.com/djmgbkarg/image/upload/v1764965018/_A739733-2_hg5ris.jpg",
@@ -43,7 +45,7 @@ export function Gallery() {
               key={image.src}
               className="aspect-[4/3] rounded-lg overflow-hidden bg-sand hover:opacity-90 transition-opacity"
             >
-              <img src={image.src || "/placeholder.svg"} alt={image.alt} className="w-full h-full object-cover" />
+              <img src={cld(image.src, 900)} loading="lazy" alt={image.alt} className="w-full h-full object-cover" />
             </div>
           ))}
         </div>

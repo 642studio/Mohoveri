@@ -9,7 +9,7 @@ import { site } from "@/lib/site"
 
 const navLinks = [
   { label: "HATBAR", href: "/#experiencia" },
-  { label: "EVENTOS", href: "/#experiencia" },
+  { label: "PERSONALIZADOS", href: "/#personalizados" },
   { label: "PAQUETES", href: "/#materiales" },
   { label: "GALERÍA", href: "/#galeria" },
   { label: "FAQ", href: "/#faq" },
@@ -48,10 +48,10 @@ export function Navbar() {
         <div className="backdrop-blur-md bg-[#171717]/80 rounded-full shadow-lg border border-white/[0.08]">
           <div className="flex justify-between items-center h-16 px-6 lg:px-8">
             <Link href="/" className="flex-shrink-0">
-              <Image src="/images/design-mode/Mohoveri%20Blanco.png" alt={site.name} width={80} height={80} />
+              <Image src="/images/mohoveri-logo.png" alt={site.name} width={80} height={80} />
             </Link>
 
-            <div className="hidden lg:flex items-center gap-8 absolute left-1/2 -translate-x-1/2">
+            <div className="hidden lg:flex items-center gap-5 xl:gap-8 absolute left-1/2 -translate-x-1/2">
               {navLinks.map((link) => (
                 <Link
                   key={link.label}

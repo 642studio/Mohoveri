@@ -1,6 +1,7 @@
 "use client"
 
 import { useState } from "react"
+import { cld } from "@/lib/cloudinary"
 import "./materials-section.css"
 
 type MenuItem = {
@@ -52,7 +53,7 @@ function FlowingMenu({ items }: { items: MenuItem[] }) {
                   ✕
                 </button>
                 <div className="expanded-grid">
-                  <img src={item.image || "/placeholder.svg"} alt={item.text} className="expanded-img" />
+                  <img src={cld(item.image, 800)} loading="lazy" alt={item.text} className="expanded-img" />
                   <div className="expanded-text">
                     <h3>{item.text}</h3>
                     <p>{item.description}</p>
@@ -71,7 +72,7 @@ function MarqueeChunk({ item }: { item: MenuItem }) {
   return (
     <>
       <span>{item.description}</span>
-      <div className="marquee__img" style={{ backgroundImage: `url(${item.image})` }} />
+      <div className="marquee__img" style={{ backgroundImage: `url(${cld(item.image, 500)})` }} />
     </>
   )
 }

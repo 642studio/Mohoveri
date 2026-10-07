@@ -7,7 +7,7 @@ const faqs = [
   },
   {
     question: "¿Qué necesito para apartar la fecha?",
-    answer: "Un anticipo del 50%. El resto se liquida antes del evento.",
+    answer: "Un anticipo del 30%. El resto se liquida antes del evento.",
   },
   {
     question: "¿Los sombreros incluyen accesorios?",
@@ -24,6 +24,11 @@ const faqs = [
   {
     question: "¿Hay mínimo de piezas?",
     answer: "Sí, el mínimo es de 30 piezas; para lona, 51 piezas.",
+  },
+  {
+    question: "¿Puedo pedir un solo sombrero?",
+    answer:
+      "Sí. Además del Hat Bar para eventos, hacemos sombreros individuales totalmente personalizados. Escríbenos para cotizar tu diseño.",
   },
   {
     question: "¿Puedo pedir colores especiales?",

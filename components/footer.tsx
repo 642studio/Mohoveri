@@ -9,7 +9,7 @@ export function Footer() {
         <div className="grid md:grid-cols-3 gap-8 mb-8">
           <div>
             <Image
-              src="/images/design-mode/Mohoveri%20Blanco.png"
+              src="/images/mohoveri-logo.png"
               alt={site.name}
               width={140}
               height={40}
@@ -26,6 +26,9 @@ export function Footer() {
               </a>
               <a href="/#materiales" className="block text-sm text-cream/70 hover:text-cream transition-colors">
                 Paquetes
+              </a>
+              <a href="/#personalizados" className="block text-sm text-cream/70 hover:text-cream transition-colors">
+                Sombreros personalizados
               </a>
               <a href="/#galeria" className="block text-sm text-cream/70 hover:text-cream transition-colors">
                 Galería

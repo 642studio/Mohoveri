@@ -120,7 +120,12 @@ export function PriceCalculator() {
                     <SelectItem value="100">100+ piezas</SelectItem>
                   </SelectContent>
                 </Select>
-                <p className="text-xs text-olive/60">Cantidad mínima: 30 sombreros</p>
+                <p className="text-xs text-olive/60">
+                  Cantidad mínima: 30 sombreros. ¿Buscas una sola pieza?{" "}
+                  <Link href="/#personalizados" className="underline hover:text-warmBrown">
+                    Conoce los sombreros personalizados
+                  </Link>
+                </p>
               </div>
 
               <div className="space-y-3 group">

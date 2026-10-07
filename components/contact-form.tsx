@@ -1,7 +1,7 @@
 "use client"
 
 import type React from "react"
-import { useState } from "react"
+import { useEffect, useState } from "react"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
@@ -13,6 +13,7 @@ const eventLabels: Record<string, string> = {
   quinceanera: "Quinceañera",
   corporativo: "Evento corporativo",
   cumpleanos: "Cumpleaños",
+  personalizado: "Sombrero personalizado",
   otro: "Otro",
 }
 
@@ -27,6 +28,15 @@ export function ContactForm() {
     mensaje: "",
   })
 
+  useEffect(() => {
+    const tipo = new URLSearchParams(window.location.search).get("tipo")
+    if (tipo && tipo in eventLabels) {
+      setFormData((data) => ({ ...data, evento: tipo }))
+    }
+  }, [])
+
+  const isCustomHat = formData.evento === "personalizado"
+
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault()
     const lines = [
@@ -34,9 +44,9 @@ export function ContactForm() {
       `Nombre: ${formData.nombre}`,
       `Correo: ${formData.email}`,
       `Teléfono: ${formData.telefono}`,
-      `Tipo de evento: ${eventLabels[formData.evento] ?? formData.evento}`,
-      formData.fecha && `Fecha del evento: ${formData.fecha}`,
-      formData.invitados && `Invitados: ${formData.invitados}`,
+      `Me interesa: ${eventLabels[formData.evento] ?? formData.evento}`,
+      !isCustomHat && formData.fecha && `Fecha del evento: ${formData.fecha}`,
+      !isCustomHat && formData.invitados && `Invitados: ${formData.invitados}`,
       formData.mensaje && `Mensaje: ${formData.mensaje}`,
     ].filter(Boolean)
     window.open(whatsappUrl(lines.join("\n")), "_blank", "noopener,noreferrer")
@@ -89,7 +99,7 @@ export function ContactForm() {
         </div>
 
         <div className="space-y-2">
-          <Label htmlFor="evento">Tipo de evento *</Label>
+          <Label htmlFor="evento">¿Qué te interesa? *</Label>
           <select
             id="evento"
             name="evento"
@@ -103,53 +113,59 @@ export function ContactForm() {
             <option value="quinceanera">Quinceañera</option>
             <option value="corporativo">Evento corporativo</option>
             <option value="cumpleanos">Cumpleaños</option>
+            <option value="personalizado">Sombrero personalizado</option>
             <option value="otro">Otro</option>
           </select>
         </div>
 
-        <div className="grid sm:grid-cols-2 gap-6">
-          <div className="space-y-2">
-            <Label htmlFor="fecha">Fecha del evento</Label>
-            <Input
-              id="fecha"
-              name="fecha"
-              type="date"
-              value={formData.fecha}
-              onChange={handleChange}
-              className="bg-sand border-warmBrown/20"
-            />
+        {!isCustomHat && (
+          <div className="grid sm:grid-cols-2 gap-6">
+            <div className="space-y-2">
+              <Label htmlFor="fecha">Fecha del evento</Label>
+              <Input
+                id="fecha"
+                name="fecha"
+                type="date"
+                value={formData.fecha}
+                onChange={handleChange}
+                className="bg-sand border-warmBrown/20"
+              />
+            </div>
+            <div className="space-y-2">
+              <Label htmlFor="invitados">Número de invitados</Label>
+              <Input
+                id="invitados"
+                name="invitados"
+                type="number"
+                value={formData.invitados}
+                onChange={handleChange}
+                placeholder="Aprox."
+                className="bg-sand border-warmBrown/20"
+              />
+            </div>
           </div>
-          <div className="space-y-2">
-            <Label htmlFor="invitados">Número de invitados</Label>
-            <Input
-              id="invitados"
-              name="invitados"
-              type="number"
-              value={formData.invitados}
-              onChange={handleChange}
-              placeholder="Aprox."
-              className="bg-sand border-warmBrown/20"
-            />
-          </div>
-        </div>
+        )}
 
         <div className="space-y-2">
-          <Label htmlFor="mensaje">Cuéntanos sobre tu evento</Label>
+          <Label htmlFor="mensaje">
+            {isCustomHat ? "Cuéntanos qué sombrero imaginas" : "Cuéntanos sobre tu evento"}
+          </Label>
           <Textarea
             id="mensaje"
             name="mensaje"
             value={formData.mensaje}
             onChange={handleChange}
             rows={5}
-            placeholder="Describe tu visión, necesidades especiales, o cualquier pregunta que tengas..."
+            placeholder={
+              isCustomHat
+                ? "Material, color, talla, detalles o grabado que te gustaría..."
+                : "Describe tu visión, necesidades especiales, o cualquier pregunta que tengas..."
+            }
             className="bg-sand border-warmBrown/20 resize-none"
           />
         </div>
 
-        <Button
-          type="submit"
-          className="w-full bg-warmBrown hover:bg-warmBrown/90 text-cream font-serif text-lg py-6"
-        >
+        <Button type="submit" className="w-full bg-warmBrown hover:bg-warmBrown/90 text-cream font-serif text-lg py-6">
           Enviar por WhatsApp
         </Button>
         <p className="text-sm text-muted-foreground text-center">

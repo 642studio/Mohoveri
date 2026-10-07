@@ -24,7 +24,6 @@ const features = [
 export function AboutVideo() {
   const [isPlaying, setIsPlaying] = useState(false)
   const [isMuted, setIsMuted] = useState(true)
-  const [isLoading, setIsLoading] = useState(true)
   const videoRef = useRef<HTMLVideoElement>(null)
 
   const togglePlay = () => {
@@ -89,26 +88,17 @@ export function AboutVideo() {
 
           <div className="space-y-6 animate-fade-in-right">
             <div className="relative rounded-3xl overflow-hidden shadow-2xl group border-4 border-warmBrown/20">
-              {isLoading && (
-                <div className="absolute inset-0 flex items-center justify-center bg-charcoal z-10">
-                  <div className="text-cream">Cargando video...</div>
-                </div>
-              )}
-
               <video
                 ref={videoRef}
                 loop
                 muted={isMuted}
                 playsInline
-                preload="auto"
+                preload="none"
+                poster="/videos/poster.jpg"
                 className="w-full aspect-video object-cover"
                 onClick={togglePlay}
-                onLoadedData={() => setIsLoading(false)}
               >
-                <source
-                  src="https://awummiof6ucmslqu.public.blob.vercel-storage.com/Mohoveri%20horizontal.mp4"
-                  type="video/mp4"
-                />
+                <source src="/videos/mohoveri.mp4" type="video/mp4" />
               </video>
 
               <div

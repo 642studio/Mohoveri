@@ -11,7 +11,7 @@ const lora = Lora({ subsets: ["latin"], variable: "--font-lora" })
 export const metadata: Metadata = {
   title: "MOHOVERI Hat Atelier - Hat Bar Premium para Eventos",
   description:
-    "El Hat Bar premium inspirado en raíces Yoreme, donde tus invitados crean su propio sombrero personalizándolo en vivo. Perfecto para bodas, XV años y eventos especiales.",
+    "El Hat Bar premium inspirado en raíces Yoreme, donde tus invitados crean su propio sombrero personalizándolo en vivo. Perfecto para bodas, XV años y eventos especiales. También creamos sombreros individuales totalmente personalizados.",
   openGraph: {
     title: "MOHOVERI Hat Atelier - Hat Bar Premium para Eventos",
     description:

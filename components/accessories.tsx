@@ -1,3 +1,5 @@
+import { cld } from "@/lib/cloudinary"
+
 const accessories = [
   {
     name: "Horma personalizada",
@@ -61,7 +63,8 @@ export function Accessories() {
               >
                 <div className="aspect-square overflow-hidden bg-cream/5">
                   <img
-                    src={item.image || "/placeholder.svg"}
+                    src={cld(item.image, 640)}
+                    loading="lazy"
                     alt={item.name}
                     className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300"
                   />
