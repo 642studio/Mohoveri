@@ -1,7 +1,12 @@
+"use client"
+
+import { usePathname } from "next/navigation"
 import { MessageCircle } from "lucide-react"
 import { whatsappUrl } from "@/lib/site"
 
 export function WhatsAppButton() {
+  // El configurador es pantalla completa y tiene su propio envío por WhatsApp
+  if (usePathname()?.startsWith("/disena")) return null
   return (
     <a
       href={whatsappUrl("Hola, me gustaría recibir información de Mohoveri.")}

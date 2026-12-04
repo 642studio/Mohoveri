@@ -267,17 +267,54 @@ export type Design = {
 
 export const emptyDesign: Design = { ala: "horma", pluma: "ninguna", grabado: {} }
 
-export const steps = [
-  { id: "tipo", label: "Tipo" },
-  { id: "material", label: "Material y color" },
-  { id: "horma", label: "Horma y ala" },
-  { id: "toquilla", label: "Toquilla" },
-  { id: "plumas", label: "Plumas" },
-  { id: "grabado", label: "Grabado y tafilete" },
-  { id: "talla", label: "Talla" },
-  { id: "entrega", label: "Entrega y datos" },
-  { id: "resumen", label: "Resumen" },
-] as const
+/** Diseño inicial: el visor arranca con un sombrero completo, como Nike By You. */
+export const defaultDesign: Design = {
+  ...emptyDesign,
+  tipo: "texana",
+  material: "lana",
+  color: "negro",
+  horma: "yori",
+  toquilla: "lana",
+}
+
+export type SectionId =
+  | "tipo"
+  | "material"
+  | "color"
+  | "horma"
+  | "ala"
+  | "toquilla"
+  | "brillos"
+  | "letras"
+  | "pluma"
+  | "grabado"
+  | "tafilete"
+  | "talla"
+
+export const sectionLabels: Record<SectionId, string> = {
+  tipo: "Tipo",
+  material: "Material",
+  color: "Color",
+  horma: "Horma",
+  ala: "Ala",
+  toquilla: "Toquilla",
+  brillos: "Tira de brillos",
+  letras: "Letras",
+  pluma: "Pluma",
+  grabado: "Grabado",
+  tafilete: "Tafilete",
+  talla: "Talla",
+}
+
+/** Secciones visibles según el diseño actual. */
+export function visibleSections(d: Design): SectionId[] {
+  const out: SectionId[] = ["tipo", "material"]
+  if (!getMaterial(d)?.custom) out.push("color")
+  out.push("horma", "ala", "toquilla")
+  if (toquillas.find((t) => t.id === d.toquilla)?.allowsExtras) out.push("brillos", "letras")
+  out.push("pluma", "grabado", "tafilete", "talla")
+  return out
+}
 
 export function getMaterial(d: Design) {
   return materials.find((m) => m.id === d.material && m.type === d.tipo)
@@ -287,31 +324,31 @@ export function getColor(d: Design) {
   return getMaterial(d)?.colors.find((c) => c.id === d.color)
 }
 
-/** Devuelve un mensaje si falta algo en el paso, o null si se puede avanzar. */
-export function validateStep(index: number, d: Design): string | null {
-  switch (steps[index]?.id) {
+/** Mensaje si falta algo en la sección, o null si está completa. */
+export function validateSection(id: SectionId | "entrega", d: Design): string | null {
+  switch (id) {
     case "tipo":
       return d.tipo ? null : "Elige texana o sombrero."
     case "material": {
       const m = getMaterial(d)
       if (!m) return "Elige un material."
-      if (m.custom) return d.materialOtro?.trim() ? null : "Describe el material que buscas."
-      return d.color ? null : "Elige un color."
+      return m.custom && !d.materialOtro?.trim() ? "Describe el material que buscas." : null
     }
+    case "color":
+      return getMaterial(d)?.custom || d.color ? null : "Elige un color."
     case "horma":
       if (!d.horma) return "Elige una horma."
-      if (d.horma === "personalizada" && !d.hormaNota?.trim()) return "Describe la horma que quieres."
-      if (d.ala === "personalizada" && !d.alaNota?.trim()) return "Describe el ala que quieres."
-      return null
+      return d.horma === "personalizada" && !d.hormaNota?.trim() ? "Describe la horma que quieres." : null
+    case "ala":
+      return d.ala === "personalizada" && !d.alaNota?.trim() ? "Describe el ala que quieres." : null
     case "toquilla":
       if (!d.toquilla) return "Elige una toquilla."
-      if (d.toquilla === "biplay" && !d.biplayColor?.trim()) return "Indica el color del biplay."
-      if (d.letras?.trim() && !d.letrasColor) return "Elige el color de las letras."
-      return null
+      return d.toquilla === "biplay" && !d.biplayColor?.trim() ? "Indica el color del biplay." : null
+    case "letras":
+      return d.letras?.trim() && !d.letrasColor ? "Elige el color de las letras." : null
     case "talla":
       if (!d.tallaSistema) return "Indica tu talla o elige “No sé mi talla”."
-      if (d.tallaSistema !== "nose" && !d.talla?.trim()) return "Escribe tu talla."
-      return null
+      return d.tallaSistema !== "nose" && !d.talla?.trim() ? "Escribe tu talla." : null
     case "entrega":
       if (!d.entrega) return "Elige cómo quieres recibirlo."
       if (!d.nombre?.trim()) return "Escribe tu nombre."
@@ -320,6 +357,15 @@ export function validateStep(index: number, d: Design): string | null {
     default:
       return null
   }
+}
+
+/** Primera sección con algo pendiente. */
+export function firstInvalid(d: Design): { id: SectionId; msg: string } | null {
+  for (const id of visibleSections(d)) {
+    const msg = validateSection(id, d)
+    if (msg) return { id, msg }
+  }
+  return null
 }
 
 /** Extras con costo, para el resumen. */
@@ -366,47 +412,78 @@ export function decodeDesign(s: string): Design | null {
   }
 }
 
-/* ---------- Mensaje ---------- */
+/* ---------- Ficha y mensaje ---------- */
 
-export function buildMessage(d: Design, link?: string): string {
+export type Spec = { label: string; value: string }
+
+/** Ficha del diseño: la usan el mensaje de WhatsApp y la imagen. */
+export function designSpecs(d: Design): Spec[] {
   const m = getMaterial(d)
-  const tipo = hatTypes.find((t) => t.id === d.tipo)
   const color = getColor(d)
   const horma = hormas.find((h) => h.id === d.horma)
   const toq = toquillas.find((t) => t.id === d.toquilla)
   const pluma = plumas.find((p) => p.id === d.pluma)
   const talla = tallaSistemas.find((t) => t.id === d.tallaSistema)
-  const entrega = entregas.find((e) => e.id === d.entrega)
   const brillo = brillos.find((b) => b.id === d.brillo)
+  const out: Spec[] = []
+  const add = (label: string, value?: string | false | null) => {
+    if (value) out.push({ label, value })
+  }
 
-  const lines: string[] = ["Hola Mohoveri, quiero cotizar este diseño:", ""]
-  lines.push(`• Tipo: ${tipo?.label ?? "-"}`)
-  lines.push(`• Material: ${m?.custom ? `Otro: ${d.materialOtro}` : (m?.label ?? "-")}`)
-  if (color) lines.push(`• Color: ${color.label}`)
-  lines.push(`• Horma: ${horma?.label ?? "-"}${d.horma === "personalizada" && d.hormaNota ? ` (${d.hormaNota})` : ""}`)
-  lines.push(`• Ala: ${d.ala === "personalizada" ? `Personalizada (${d.alaNota ?? ""})` : "Según la horma"}`)
-  lines.push(`• Toquilla: ${toq?.label ?? "-"}${d.toquilla === "biplay" && d.biplayColor ? ` (${d.biplayColor})` : ""}`)
+  add("Material", m?.custom ? `Otro: ${d.materialOtro ?? ""}` : m?.label)
+  add("Color", color?.label)
+  add("Horma", horma && `${horma.label}${d.horma === "personalizada" && d.hormaNota ? ` (${d.hormaNota})` : ""}`)
+  add("Ala", d.ala === "personalizada" ? `Personalizada${d.alaNota ? ` (${d.alaNota})` : ""}` : "Según la horma")
+  add("Toquilla", toq && `${toq.label}${d.toquilla === "biplay" && d.biplayColor ? ` (${d.biplayColor})` : ""}`)
   if (toq?.allowsExtras) {
-    if (brillo) lines.push(`   - Tira de brillos: ${brillo.label}`)
-    if (d.letras?.trim()) lines.push(`   - Letras: ${d.letras.trim().toUpperCase()} (${d.letrasColor ?? "-"})`)
+    add("Brillos", brillo?.label)
+    add("Letras", d.letras?.trim() && `${d.letras.trim().toUpperCase()} (${d.letrasColor ?? "plateado"})`)
   }
-  lines.push(`• Pluma: ${pluma?.label ?? "-"}${d.pluma !== "ninguna" && d.plumaColor ? ` (${d.plumaColor})` : ""}`)
+  add("Pluma", pluma && `${pluma.label}${d.pluma !== "ninguna" && d.plumaColor ? ` (${d.plumaColor})` : ""}`)
+  grabadoPosiciones.forEach((p) =>
+    add(`Grabado ${p.label.toLowerCase()}`, d.grabado[p.id]?.trim() && `"${d.grabado[p.id]!.trim()}"`),
+  )
+  if (d.grabadoWhatsapp) add("Grabado", "Diseño propio, lo mando por aquí")
+  add("Tafilete", d.tafilete?.trim() && `"${d.tafilete.trim()}"`)
+  add("Talla", d.tallaSistema === "nose" ? "No sé mi talla" : d.talla && `${d.talla} (${talla?.label ?? ""})`)
+  return out
+}
 
-  const grab = grabadoPosiciones.filter((p) => d.grabado[p.id]?.trim())
-  if (grab.length || d.grabadoWhatsapp) {
-    lines.push("• Grabado:")
-    grab.forEach((p) => lines.push(`   - ${p.label}: ${d.grabado[p.id]!.trim()}`))
-    if (d.grabadoWhatsapp) lines.push("   - Diseño personalizado, lo explico por aquí")
+/** Título corto del diseño, p. ej. "Texana · Lana". */
+export function designTitle(d: Design): string {
+  const tipo = hatTypes.find((t) => t.id === d.tipo)
+  const m = getMaterial(d)
+  return [tipo?.label, m?.custom ? "Material especial" : m?.label].filter(Boolean).join(" · ")
+}
+
+export function buildMessage(d: Design, link?: string, conImagen = false): string {
+  const m = getMaterial(d)
+  const tipo = hatTypes.find((t) => t.id === d.tipo)
+  const entrega = entregas.find((e) => e.id === d.entrega)
+  const extras = costExtras(d)
+
+  const lines: string[] = ["Hola Mohoveri, quiero cotizar este sombrero:", "", `*${designTitle(d).toUpperCase()}*`]
+  designSpecs(d).forEach((s) => lines.push(`• ${s.label}: ${s.value}`))
+
+  if (extras.length) {
+    lines.push("", "*Extras*")
+    extras.forEach((e) => lines.push(`• ${e.label}: ${e.cost}`))
   }
-  if (d.tafilete?.trim()) lines.push(`• Tafilete: ${d.tafilete.trim()}`)
-  lines.push(`• Talla: ${d.tallaSistema === "nose" ? "No sé mi talla" : `${d.talla ?? ""} (${talla?.label ?? ""})`}`)
-  lines.push(`• Entrega: ${entrega?.label ?? "-"}`)
+
   lines.push("")
-  lines.push(`Nombre: ${d.nombre ?? ""}`)
-  lines.push(`Ciudad: ${d.ciudad ?? ""}`)
-  if (d.notas?.trim()) lines.push(`Notas: ${d.notas.trim()}`)
-  lines.push("")
-  lines.push("Acepto la política de no cambios ni devoluciones en productos personalizados.")
-  if (link) lines.push("", `Ver diseño: ${link}`)
+  if (m) lines.push(`*Anticipo:* $${m.deposit.toLocaleString("es-MX")} MXN`)
+  if (tipo) lines.push(`*Tiempo de elaboración:* ${tipo.leadTime}`)
+  if (entrega) lines.push(`*Entrega:* ${entrega.label}`)
+
+  const datos = [
+    d.nombre?.trim() && `*Nombre:* ${d.nombre.trim()}`,
+    d.ciudad?.trim() && `*Ciudad:* ${d.ciudad.trim()}`,
+    d.notas?.trim() && `*Notas:* ${d.notas.trim()}`,
+  ].filter(Boolean) as string[]
+  if (datos.length) lines.push("", ...datos)
+
+  lines.push("", "_Acepto la política de no cambios ni devoluciones en productos personalizados._")
+  if (conImagen) lines.push("", "Te adjunto la imagen de mi diseño.")
+  if (link) lines.push("", "Ver mi diseño en 3D:", link)
   return lines.join("\n")
 }
