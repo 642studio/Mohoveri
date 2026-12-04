@@ -1,34 +1,55 @@
+import type { ReactNode } from "react"
+import Link from "next/link"
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion"
 
-const faqs = [
+const faqs: { question: string; answer: ReactNode }[] = [
   {
-    question: "¿Cuánto dura el servicio?",
-    answer: "El servicio estándar es de 2 horas, pero podemos ajustarlo según tu evento.",
+    question: "¿Qué incluye el Hat Bar?",
+    answer:
+      "Barra de servicio, personalización en vivo, de 3 a 4 artesanos según la cantidad, grabado básico en vivo, charms, toquillas y 2 horas de servicio.",
   },
   {
-    question: "¿Qué necesito para apartar la fecha?",
-    answer: "Un anticipo del 30%. El resto se liquida antes del evento.",
+    question: "¿Hay mínimo de piezas?",
+    answer: "Sí, el mínimo para el Hat Bar es de 50 sombreros. El precio por pieza baja a partir de 100 y de 151 piezas.",
   },
   {
-    question: "¿Los sombreros incluyen accesorios?",
-    answer: "Sí, cada sombrero lleva accesorios básicos. Hay extras disponibles.",
+    question: "¿Con cuánta anticipación debo reservar?",
+    answer: "Recomendamos reservar con al menos 1 mes de anticipación. La fecha se aparta con un anticipo del 30%.",
+  },
+  {
+    question: "¿Puedo agregar horas extra?",
+    answer: "Sí. Las horas extra se cotizan según tu evento.",
   },
   {
     question: "¿Los precios incluyen viáticos?",
-    answer: "No. Estos se calculan según ciudad y distancia.",
+    answer: "No. Los viáticos se cotizan según la ciudad y la distancia. Damos servicio en todo México y Estados Unidos.",
   },
   {
     question: "¿Pueden facturar?",
     answer: "Sí. En caso de requerir factura, se suma el IVA.",
   },
   {
-    question: "¿Hay mínimo de piezas?",
-    answer: "Sí, el mínimo es de 30 piezas; para lona, 51 piezas.",
+    question: "¿Qué pasa si cancelo o cambio la fecha?",
+    answer:
+      "Si cancelas con menos de 2 semanas de anticipación no hay reembolso; solo se puede cambiar la fecha. Con 3 días o menos no hay reembolso de ningún tipo. Los cambios de fecha dependen de la disponibilidad y pueden tener un costo extra.",
   },
   {
     question: "¿Puedo pedir un solo sombrero?",
+    answer: (
+      <>
+        Sí. Hacemos texanas y sombreros individuales totalmente personalizados: eliges material, color, horma,
+        toquilla, plumas y grabado.{" "}
+        <Link href="/disena" className="underline hover:text-warmBrown">
+          Diseña el tuyo aquí
+        </Link>
+        .
+      </>
+    ),
+  },
+  {
+    question: "¿Aceptan cambios o devoluciones?",
     answer:
-      "Sí. Además del Hat Bar para eventos, hacemos sombreros individuales totalmente personalizados. Escríbenos para cotizar tu diseño.",
+      "Los productos personalizados no tienen cambio ni devolución. Los modelos en stock solo tienen cambio de talla, y el envío corre por cuenta del cliente.",
   },
   {
     question: "¿Puedo pedir colores especiales?",

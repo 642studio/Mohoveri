@@ -81,32 +81,32 @@ const materials: MenuItem[] = [
   {
     text: "Lona",
     image: "https://res.cloudinary.com/djmgbkarg/image/upload/v1764963014/CR6_0107_1_wucmcu.jpg",
-    description: "Resistente y duradero, ideal para exteriores - Disponible desde 51 piezas",
+    description: "Resistente y duradero, ideal para exteriores - Desde 50 piezas",
   },
   {
     text: "Gamuza",
     image: "https://res.cloudinary.com/djmgbkarg/image/upload/v1764963160/CR6_0251_1_qhbttx.jpg",
-    description: "Suave y elegante, perfecto para eventos formales - Desde 30 piezas",
+    description: "Suave y elegante, perfecto para eventos formales - Desde 50 piezas",
   },
   {
     text: "Palma Fina",
     image: "https://res.cloudinary.com/djmgbkarg/image/upload/v1764963202/CR6_0101_fqb5qr.jpg",
-    description: "Tejido artesanal de palma premium, textura refinada - Desde 30 piezas",
+    description: "Tejido artesanal de palma premium, textura refinada - Desde 50 piezas",
   },
   {
     text: "Paja",
     image: "https://res.cloudinary.com/djmgbkarg/image/upload/v1764963611/CR6_0090_1_qxncsw.jpg",
-    description: "Tradicional y transpirable, estilo ranchero auténtico - Desde 30 piezas",
+    description: "Tradicional y transpirable, estilo ranchero auténtico - Desde 50 piezas",
   },
   {
     text: "Vini-piel",
     image: "https://res.cloudinary.com/djmgbkarg/image/upload/v1764963344/CR6_0156_m3xn6a.jpg",
-    description: "Acabado premium tipo piel, resistente al agua - Desde 30 piezas",
+    description: "Acabado premium tipo piel, resistente al agua - Desde 50 piezas",
   },
   {
     text: "Lana",
     image: "https://res.cloudinary.com/djmgbkarg/image/upload/v1764963554/CR6_0277_1_b9r0ss.jpg",
-    description: "Lana de alta calidad, lujo y calidez inigualables - Desde 30 piezas",
+    description: "Lana de alta calidad, lujo y calidez inigualables - Desde 50 piezas",
   },
 ]
 

@@ -21,7 +21,16 @@ export default function ContactoPage() {
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-24">
         <div className="grid lg:grid-cols-2 gap-12 lg:gap-16">
-          <ContactForm />
+          <div className="space-y-6">
+            <ContactForm />
+            <p className="text-sm text-muted-foreground">
+              ¿Buscas un sombrero para ti?{" "}
+              <a href="/disena" className="underline hover:text-warmBrown">
+                Diseña tu sombrero aquí
+              </a>
+              .
+            </p>
+          </div>
 
           <div className="space-y-8">
             <div>
@@ -33,20 +42,22 @@ export default function ContactoPage() {
             </div>
 
             <div className="space-y-6">
-              <div className="flex items-start gap-4">
-                <div className="w-12 h-12 rounded-full bg-sand flex items-center justify-center flex-shrink-0">
-                  <Mail className="w-5 h-5 text-warmBrown" />
+              {site.email && (
+                <div className="flex items-start gap-4">
+                  <div className="w-12 h-12 rounded-full bg-sand flex items-center justify-center flex-shrink-0">
+                    <Mail className="w-5 h-5 text-warmBrown" />
+                  </div>
+                  <div>
+                    <h3 className="font-serif text-lg text-foreground mb-1">Email</h3>
+                    <a
+                      href={`mailto:${site.email}`}
+                      className="text-muted-foreground hover:text-warmBrown transition-colors"
+                    >
+                      {site.email}
+                    </a>
+                  </div>
                 </div>
-                <div>
-                  <h3 className="font-serif text-lg text-foreground mb-1">Email</h3>
-                  <a
-                    href="mailto:contacto@mohoveri.com"
-                    className="text-muted-foreground hover:text-warmBrown transition-colors"
-                  >
-                    contacto@mohoveri.com
-                  </a>
-                </div>
-              </div>
+              )}
 
               <div className="flex items-start gap-4">
                 <div className="w-12 h-12 rounded-full bg-sand flex items-center justify-center flex-shrink-0">
@@ -84,9 +95,9 @@ export default function ContactoPage() {
                 <div>
                   <h3 className="font-serif text-lg text-foreground mb-1">Ubicación</h3>
                   <p className="text-muted-foreground">
-                    Hermosillo, Sonora
+                    Navojoa, Sonora
                     <br />
-                    Servicio disponible en todo el noroeste de México
+                    Hat Bar en todo México y Estados Unidos
                   </p>
                 </div>
               </div>
@@ -98,9 +109,7 @@ export default function ContactoPage() {
                 <div>
                   <h3 className="font-serif text-lg text-foreground mb-1">Horario</h3>
                   <p className="text-muted-foreground">
-                    Lunes a Viernes: 9:00 AM - 6:00 PM
-                    <br />
-                    Sábado: 10:00 AM - 2:00 PM
+                    10:00 AM - 6:00 PM
                   </p>
                 </div>
               </div>
@@ -133,8 +142,8 @@ export default function ContactoPage() {
             <div className="p-6 bg-sand rounded-lg">
               <h3 className="font-serif text-xl text-foreground mb-3">¿Necesitas cotización?</h3>
               <p className="text-muted-foreground mb-4">
-                Completa el formulario y nos pondremos en contacto contigo en menos de 24 horas con una cotización
-                personalizada.
+                Completa el formulario y te contactamos con una cotización personalizada. Reserva tu fecha con al
+                menos 1 mes de anticipación.
               </p>
               <p className="text-sm text-muted-foreground">
                 También puedes escribirnos directamente por WhatsApp para una respuesta más rápida.

@@ -15,7 +15,7 @@ export function Footer() {
               height={40}
               className="h-10 w-auto mb-4"
             />
-            <p className="text-sm text-cream/70">Hat Bar para bodas y eventos en Sonora y México.</p>
+            <p className="text-sm text-cream/70">Hat Bar para eventos y sombreros personalizados. Navojoa, Sonora. Servicio en México y Estados Unidos.</p>
           </div>
 
           <div>
@@ -29,6 +29,9 @@ export function Footer() {
               </a>
               <a href="/#personalizados" className="block text-sm text-cream/70 hover:text-cream transition-colors">
                 Sombreros personalizados
+              </a>
+              <a href="/disena" className="block text-sm text-cream/70 hover:text-cream transition-colors">
+                Diseña tu sombrero
               </a>
               <a href="/#galeria" className="block text-sm text-cream/70 hover:text-cream transition-colors">
                 Galería

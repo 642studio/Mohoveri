@@ -59,7 +59,7 @@ export function CustomHats() {
             </div>
 
             <div className="flex flex-col sm:flex-row gap-4 pt-2">
-              <Link href="/contacto?tipo=personalizado">
+              <Link href="/disena">
                 <Button
                   size="lg"
                   className="bg-warmBrown hover:bg-warmBrown/90 text-cream font-serif text-base px-8 w-full sm:w-auto"
@@ -81,7 +81,7 @@ export function CustomHats() {
                 </Button>
               </a>
             </div>
-            <p className="text-sm text-cream/60">Cotización según tu diseño.</p>
+            <p className="text-sm text-cream/60">Anticipo desde $500. Entrega de 21 a 28 días según el modelo.</p>
           </div>
         </div>
       </div>

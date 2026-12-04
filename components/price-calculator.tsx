@@ -1,6 +1,6 @@
 "use client"
 
-import { useEffect, useState } from "react"
+import { useState } from "react"
 import Link from "next/link"
 import { Calculator, Sparkles } from "lucide-react"
 import { Button } from "@/components/ui/button"
@@ -9,65 +9,38 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 
 type MaterialPrice = {
   material: string
-  price30to50: number | null
-  price51to99: number | null
-  price100plus: number | null
+  tier1: number // 50–99 piezas
+  tier2: number // 100–150 piezas
+  tier3: number // 151+ piezas
 }
 
+const MIN_QTY = 50
+
 const pricingData: MaterialPrice[] = [
-  { material: "Lona", price30to50: null, price51to99: 290, price100plus: 250 },
-  { material: "Gamuza", price30to50: 390, price51to99: 350, price100plus: 330 },
-  { material: "Palma Fina", price30to50: 450, price51to99: 410, price100plus: 380 },
-  { material: "Paja", price30to50: 475, price51to99: 430, price100plus: 390 },
-  { material: "Vini-piel", price30to50: 500, price51to99: 475, price100plus: 450 },
-  { material: "Lana", price30to50: 1100, price51to99: 1000, price100plus: 950 },
+  { material: "Lona", tier1: 370, tier2: 330, tier3: 310 },
+  { material: "Gamuza", tier1: 400, tier2: 360, tier3: 340 },
+  { material: "Palma Fina", tier1: 470, tier2: 420, tier3: 400 },
+  { material: "Paja", tier1: 475, tier2: 430, tier3: 390 },
+  { material: "Vini-piel", tier1: 500, tier2: 475, tier3: 450 },
+  { material: "Lana", tier1: 1500, tier2: 1200, tier3: 950 },
 ]
+
+function priceFor(m: MaterialPrice, qty: number) {
+  if (qty < MIN_QTY) return 0
+  if (qty <= 99) return m.tier1
+  if (qty <= 150) return m.tier2
+  return m.tier3
+}
 
 export function PriceCalculator() {
   const [material, setMaterial] = useState("")
   const [quantity, setQuantity] = useState("")
-  const [totalPrice, setTotalPrice] = useState(0)
-  const [unitPrice, setUnitPrice] = useState(0)
-  const [deposit, setDeposit] = useState(0)
 
-  useEffect(() => {
-    if (material && quantity) {
-      const selectedMaterial = pricingData.find((m) => m.material === material)
-      const qty = Number.parseInt(quantity)
-
-      if (selectedMaterial) {
-        let price = 0
-
-        if (qty >= 30 && qty <= 50 && selectedMaterial.price30to50) {
-          price = selectedMaterial.price30to50
-        } else if (qty >= 51 && qty <= 99) {
-          price = selectedMaterial.price51to99 ?? 0
-        } else if (qty >= 100) {
-          price = selectedMaterial.price100plus ?? 0
-        }
-
-        if (price > 0) {
-          const total = price * qty
-          setUnitPrice(price)
-          setTotalPrice(total)
-          setDeposit(total * 0.3)
-        } else {
-          setUnitPrice(0)
-          setTotalPrice(0)
-          setDeposit(0)
-        }
-      }
-    }
-  }, [material, quantity])
-
-  const availableMaterials = quantity
-    ? pricingData.filter((m) => {
-        const qty = Number.parseInt(quantity)
-        if (qty >= 30 && qty <= 50) return m.price30to50 !== null
-        if (qty >= 51 && qty <= 99) return m.price51to99 !== null
-        return qty >= 100 && m.price100plus !== null
-      })
-    : pricingData
+  const qty = Number.parseInt(quantity) || 0
+  const selected = pricingData.find((m) => m.material === material)
+  const unitPrice = selected ? priceFor(selected, qty) : 0
+  const totalPrice = unitPrice * qty
+  const deposit = Math.round(totalPrice * 0.3)
 
   return (
     <section
@@ -115,15 +88,15 @@ export function PriceCalculator() {
                     <SelectValue placeholder="Selecciona cantidad" />
                   </SelectTrigger>
                   <SelectContent>
-                    <SelectItem value="30">30-50 piezas</SelectItem>
-                    <SelectItem value="51">51-99 piezas</SelectItem>
-                    <SelectItem value="100">100+ piezas</SelectItem>
+                    <SelectItem value="50">50–99 piezas</SelectItem>
+                    <SelectItem value="100">100–150 piezas</SelectItem>
+                    <SelectItem value="151">151+ piezas</SelectItem>
                   </SelectContent>
                 </Select>
                 <p className="text-xs text-olive/60">
-                  Cantidad mínima: 30 sombreros. ¿Buscas una sola pieza?{" "}
-                  <Link href="/#personalizados" className="underline hover:text-warmBrown">
-                    Conoce los sombreros personalizados
+                  Cantidad mínima: 50 sombreros. El precio se calcula con el mínimo del rango. ¿Buscas una sola pieza?{" "}
+                  <Link href="/disena" className="underline hover:text-warmBrown">
+                    Diseña tu sombrero
                   </Link>
                 </p>
               </div>
@@ -141,7 +114,7 @@ export function PriceCalculator() {
                     <SelectValue placeholder="Selecciona material" />
                   </SelectTrigger>
                   <SelectContent>
-                    {availableMaterials.map((m) => (
+                    {pricingData.map((m) => (
                       <SelectItem key={m.material} value={m.material}>
                         {m.material}
                       </SelectItem>
@@ -157,23 +130,24 @@ export function PriceCalculator() {
                 <div className="grid sm:grid-cols-3 gap-6">
                   <div className="bg-gradient-to-br from-olive/5 to-olive/10 rounded-2xl p-6 text-center transform hover:scale-105 transition-transform shadow-lg">
                     <p className="text-sm text-olive/60 font-serif mb-2">Precio unitario</p>
-                    <p className="text-4xl font-serif text-olive font-bold">${unitPrice}</p>
+                    <p className="text-4xl font-serif text-olive font-bold">${unitPrice.toLocaleString("es-MX")}</p>
                   </div>
                   <div className="bg-gradient-to-br from-olive/5 to-olive/10 rounded-2xl p-6 text-center transform hover:scale-105 transition-transform shadow-lg">
                     <p className="text-sm text-olive/60 font-serif mb-2">Total</p>
-                    <p className="text-4xl font-serif text-olive font-bold">${totalPrice.toLocaleString()}</p>
+                    <p className="text-4xl font-serif text-olive font-bold">${totalPrice.toLocaleString("es-MX")}</p>
                   </div>
                   <div className="bg-gradient-to-br from-warmBrown/10 to-warmBrown/20 rounded-2xl p-6 text-center transform hover:scale-105 transition-transform shadow-lg border-2 border-warmBrown/20">
                     <p className="text-sm text-warmBrown/80 font-serif mb-2">Anticipo 30%</p>
-                    <p className="text-4xl font-serif text-warmBrown font-bold">${deposit.toLocaleString()}</p>
+                    <p className="text-4xl font-serif text-warmBrown font-bold">${deposit.toLocaleString("es-MX")}</p>
                   </div>
                 </div>
 
                 <div className="bg-gradient-to-r from-olive/5 via-warmBrown/5 to-olive/5 rounded-2xl p-6 border border-olive/10">
                   <p className="text-sm text-olive/80 leading-relaxed">
-                    <strong className="font-serif text-base text-olive">Incluye:</strong> Barra completa montada,
-                    personalización en vivo, 2 artesanos especializados, grabado básico. Se requiere el 30% de anticipo
-                    para reservar tu fecha.
+                    <strong className="font-serif text-base text-olive">Incluye:</strong> barra de servicio,
+                    personalización en vivo, 3 a 4 artesanos según la cantidad, grabado básico en vivo, charms,
+                    toquillas y 2 horas de servicio. Se requiere el 30% de anticipo para reservar tu fecha (con 1 mes
+                    de anticipación).
                   </p>
                 </div>
 
@@ -202,7 +176,7 @@ export function PriceCalculator() {
 
           <div className="mt-8 text-center animate-fade-in" style={{ animationDelay: "0.5s" }}>
             <p className="text-sm text-olive/60">
-              Los precios no incluyen viáticos. Contáctanos para una cotización personalizada.
+              Precios por pieza en MXN, no incluyen IVA. Horas extra y viáticos se cotizan aparte. Servicio en todo México y Estados Unidos.
             </p>
           </div>
         </div>
