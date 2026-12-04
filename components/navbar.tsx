@@ -10,6 +10,7 @@ import { site } from "@/lib/site"
 const navLinks = [
   { label: "HATBAR", href: "/#experiencia" },
   { label: "PERSONALIZADOS", href: "/#personalizados" },
+  { label: "MODELOS", href: "/modelos" },
   { label: "PAQUETES", href: "/#materiales" },
   { label: "GALERÍA", href: "/#galeria" },
   { label: "FAQ", href: "/#faq" },

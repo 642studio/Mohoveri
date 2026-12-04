@@ -215,6 +215,14 @@ export function Configurador() {
     switch (steps[step].id) {
       case "tipo":
         return (
+          <>
+          <p className="text-sm text-olive/70 mb-4">
+            ¿Buscas inspiración?{" "}
+            <a href="/modelos" className="underline hover:text-warmBrown">
+              Mira algunos de nuestros modelos
+            </a>
+            .
+          </p>
           <div className="grid sm:grid-cols-2 gap-4">
             {hatTypes.map((t) => (
               <OptionCard
@@ -235,6 +243,7 @@ export function Configurador() {
               />
             ))}
           </div>
+          </>
         )
 
       case "material": {

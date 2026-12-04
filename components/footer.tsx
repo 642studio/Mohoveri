@@ -33,6 +33,9 @@ export function Footer() {
               <a href="/disena" className="block text-sm text-cream/70 hover:text-cream transition-colors">
                 Diseña tu sombrero
               </a>
+              <a href="/modelos" className="block text-sm text-cream/70 hover:text-cream transition-colors">
+                Modelos
+              </a>
               <a href="/#galeria" className="block text-sm text-cream/70 hover:text-cream transition-colors">
                 Galería
               </a>
