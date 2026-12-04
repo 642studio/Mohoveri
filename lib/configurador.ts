@@ -37,12 +37,13 @@ export const hatTypes: { id: HatType; label: string; description: string; leadTi
   },
 ]
 
-const feltExampleColors: ColorOption[] = [
-  { id: "negro", label: "Negro", hex: "#1d1a17", example: true },
-  { id: "chocolate", label: "Chocolate", hex: "#4a3121", example: true },
-  { id: "arena", label: "Arena", hex: "#c9ae8c", example: true },
-  { id: "gris-oxford", label: "Gris Oxford", hex: "#56565a", example: true },
-  { id: "vino", label: "Vino", hex: "#5c1f27", example: true },
+/** Colores reales de texana (lana y pelo de conejo), confirmados por el atelier. */
+const feltColors: ColorOption[] = [
+  { id: "negro", label: "Negro", hex: "#1d1a17" },
+  { id: "blanco", label: "Blanco", hex: "#ece6da" },
+  { id: "gris", label: "Gris", hex: "#6f6f72" },
+  { id: "vino", label: "Vino", hex: "#6e1f2b" },
+  { id: "rosa", label: "Rosa", hex: "#e58fb4" },
 ]
 
 const strawExampleColors: ColorOption[] = [
@@ -68,7 +69,7 @@ export const materials: MaterialOption[] = [
     label: "Lana",
     description: "Fieltro de lana, firme y versátil.",
     deposit: 500,
-    colors: feltExampleColors,
+    colors: feltColors,
     tafileteCost: 500,
   },
   {
@@ -77,7 +78,7 @@ export const materials: MaterialOption[] = [
     label: "Pelo de conejo",
     description: "Fieltro fino, suave y ligero.",
     deposit: 1000,
-    colors: feltExampleColors,
+    colors: feltColors,
     tafileteCost: 0,
   },
   {

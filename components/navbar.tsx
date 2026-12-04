@@ -52,7 +52,7 @@ export function Navbar() {
               <Image src="/images/mohoveri-logo.png" alt={site.name} width={80} height={80} />
             </Link>
 
-            <div className="hidden lg:flex items-center gap-5 xl:gap-8 absolute left-1/2 -translate-x-1/2">
+            <div className="hidden xl:flex items-center gap-6 2xl:gap-8 absolute left-1/2 -translate-x-1/2">
               {navLinks.map((link) => (
                 <Link
                   key={link.label}
@@ -81,7 +81,7 @@ export function Navbar() {
               </Link>
             </div>
 
-            <button className="md:hidden text-cream" onClick={() => setIsOpen(!isOpen)} aria-label="Toggle menu">
+            <button className="xl:hidden text-cream" onClick={() => setIsOpen(!isOpen)} aria-label="Toggle menu">
               {isOpen ? <X size={20} /> : <Menu size={20} />}
             </button>
           </div>
@@ -89,7 +89,7 @@ export function Navbar() {
       </nav>
 
       {isOpen && (
-        <div className="fixed top-24 left-1/2 -translate-x-1/2 w-[90%] max-w-md z-40 md:hidden">
+        <div className="fixed top-24 left-1/2 -translate-x-1/2 w-[90%] max-w-md z-40 xl:hidden">
           <div className="backdrop-blur-md bg-[#171717]/95 rounded-2xl shadow-xl border border-white/[0.08] p-6">
             <div className="space-y-4">
               {navLinks.map((link) => (
