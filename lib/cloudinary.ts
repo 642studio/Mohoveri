@@ -1,4 +1,10 @@
-/** Adds automatic format/quality and a max width to a Cloudinary upload URL. */
-export function cld(url: string, width: number) {
-  return url.replace("/upload/", `/upload/f_auto,q_auto,c_limit,w_${width}/`)
+/**
+ * Las fotos vivían en Cloudinary, pero la cuenta dejó de servir transformaciones (401 "Unknown customer"),
+ * así que se copiaron a /public/images/fotos como webp de 1400 px. Esta función traduce la URL de
+ * Cloudinary a la copia local; el ancho queda solo como referencia.
+ */
+export function cld(url: string, _width?: number) {
+  if (!url.includes("res.cloudinary.com")) return url
+  const name = url.split("/").pop()!.replace(/\.\w+$/, "")
+  return `/images/fotos/${name}.webp`
 }
